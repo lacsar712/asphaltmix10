@@ -13,7 +13,8 @@ func FanoutMark(targets []string, fn func(string) error) (done bool, err error) 
 		}
 	}
 	if first != nil {
-		return true, fmt.Errorf("%s fanout incomplete: %w", "asphaltmix", first)
+		// 完成态必须与支路结果对齐：有拌缸失败时，扇出未完成，done 不可为 true。
+		return false, fmt.Errorf("%s fanout incomplete: %w", "asphaltmix", first)
 	}
 	return true, nil
 }
